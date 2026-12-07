@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_vitalmed_p4_5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: vitalmed_p4_5
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_vitalmed_p4_5:/var/lib/postgresql/data
+      - ./sql/01_ddl_esquema.sql:/docker-entrypoint-initdb.d/01_ddl_esquema.sql:ro
+      - ./sql/02_alter_e_indices.sql:/docker-entrypoint-initdb.d/02_alter_e_indices.sql:ro
+      - ./sql/03_dml_datos.sql:/docker-entrypoint-initdb.d/03_dml_datos.sql:ro
+
+volumes:
+  pgdata_vitalmed_p4_5:
